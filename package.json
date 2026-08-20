@@ -1,0 +1,43 @@
+{
+  "name": "@majornutcracker/design-system",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Agnostic design system for web and React Native",
+  "packageManager": "yarn@1.22.22",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "turbo run build --filter='./packages/*'",
+    "dev:react": "turbo run dev --filter=example-react",
+    "dev:react-native": "turbo run dev --filter=example-react-native",
+    "dev:react-native:prebuild": "turbo run prebuild --filter=example-react-native",
+    "dev:react-native:android": "turbo run android --filter=example-react-native",
+    "dev:react-native:ios": "turbo run ios --filter=example-react-native",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "turbo": "^2.5.0",
+    "typescript": "~6.0.3"
+  },
+  "author": "MajorNutcracker <joshiparsa@gmail.com> (JoshuaPariona)",
+  "license": "MIT",
+  "repository": "https://github.com/majornutcracker/design-system",
+  "engines": {
+    "node": ">=20"
+  },
+  "resolutions": {
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.2",
+    "@react-native/gradle-plugin": "0.86.2",
+    "@types/react": "~19.2.2",
+    "typescript": "~6.0.3"
+  }
+}

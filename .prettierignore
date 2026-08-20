@@ -1,0 +1,30 @@
+node_modules
+dist
+build
+.next
+.expo
+.turbo
+coverage
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# Lockfiles and caches
+yarn.lock
+package-lock.json
+pnpm-lock.yaml
+
+# Generated type stubs (do not edit)
+**/expo-env.d.ts
+**/next-env.d.ts
+
+# Native / generated projects
+**/android/**
+**/ios/**
+**/.gradle/**
+**/Pods/**
+**/.cxx/**
+
+# Build artifacts
+**/*.min.js
+**/*.min.css

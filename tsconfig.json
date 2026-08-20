@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/core" },
+    { "path": "./packages/react" },
+    { "path": "./packages/react-native" },
+    { "path": "./apps/example-react" },
+    { "path": "./apps/example-react-native" }
+  ]
+}
