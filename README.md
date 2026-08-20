@@ -75,38 +75,6 @@ Bare Expo workflow for `example-react-native`:
 
 Run `yarn build` first so workspace packages emit `dist/` before starting the examples.
 
-## Usage
-
-```ts
-import {
-  color,
-  createTheme,
-  lightTheme,
-  darkTheme,
-} from "@majornutcracker/design-system-core";
-
-const theme = createTheme({ mode: "dark" });
-const primary = color.green[600];
-```
-
-```tsx
-import { ThemeProvider, Button } from "@majornutcracker/design-system-react";
-
-<ThemeProvider mode="light">
-  <Button variant="primary">Save</Button>
-</ThemeProvider>;
-```
-
-```tsx
-import { Button } from "@majornutcracker/design-system-react-native";
-```
-
-### Tokens
-
-- `color` — raw palette (`gray`, `green`, `red`, `blue`, `violet`, `amber`, scales 50–950)
-- `theme.color` — semantic roles (`primary`, `onPrimary`, `background`, `surface`, `error`, …)
-- `theme.mode` — `"light"` | `"dark"`
-
 ## Structure
 
 ```
