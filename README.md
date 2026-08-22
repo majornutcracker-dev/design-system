@@ -95,3 +95,5 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, Turbo, Prettier, git hooks, 
 
 - [docs/versioning.md](./docs/versioning.md) — SemVer for `core` and adapters
 - [docs/publishing.md](./docs/publishing.md) — CI + manual npm publish workflows
+- [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
+- [SECURITY.md](./SECURITY.md)

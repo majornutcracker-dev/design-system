@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a bug in a published package or example app
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package / area
+      options:
+        - "@majornutcracker/design-system-core"
+        - "@majornutcracker/design-system-react"
+        - "@majornutcracker/design-system-react-native"
+        - example-react
+        - example-react-native
+        - monorepo / tooling
+        - other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Package version(s) if applicable (e.g. 0.0.1)
+      placeholder: "0.0.1"
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened vs what you expected?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        - OS:
+        - Node:
+        - Yarn:
+        - React / React Native / Expo (if relevant):
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Logs, screenshots, or related PRs

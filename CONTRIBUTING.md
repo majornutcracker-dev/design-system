@@ -52,19 +52,20 @@ docs/
 
 ## Scripts
 
-| Script                           | Purpose                               |
-| -------------------------------- | ------------------------------------- |
-| `yarn build`                     | Build all packages under `packages/*` |
-| `yarn lint`                      | Lint via Turbo (tsc / `expo lint`)    |
-| `yarn typecheck`                 | Typecheck via Turbo                   |
-| `yarn format`                    | Prettier write                        |
-| `yarn format:check`              | Prettier check (no write)             |
-| `yarn clean`                     | Clean package outputs                 |
-| `yarn dev:react`                 | Next example                          |
-| `yarn dev:react-native`          | Expo Metro                            |
-| `yarn dev:react-native:prebuild` | Generate `android/` / `ios/`          |
-| `yarn dev:react-native:android`  | Native Android run                    |
-| `yarn dev:react-native:ios`      | Native iOS run                        |
+| Script                           | Purpose                                        |
+| -------------------------------- | ---------------------------------------------- |
+| `yarn build`                     | Build all packages under `packages/*`          |
+| `yarn lint`                      | Lint via Turbo (tsc / `expo lint`)             |
+| `yarn typecheck`                 | Typecheck via Turbo                            |
+| `yarn format`                    | Prettier write                                 |
+| `yarn format:check`              | Prettier check (no write)                      |
+| `yarn precommit`                 | Same as Husky pre-commit (lint + format check) |
+| `yarn clean`                     | Clean package outputs                          |
+| `yarn dev:react`                 | Next example                                   |
+| `yarn dev:react-native`          | Expo Metro                                     |
+| `yarn dev:react-native:prebuild` | Generate `android/` / `ios/`                   |
+| `yarn dev:react-native:android`  | Native Android run                             |
+| `yarn dev:react-native:ios`      | Native iOS run                                 |
 
 ## Turborepo
 
@@ -105,7 +106,7 @@ Hooks live in [`.husky/`](./.husky/). Installed via `"prepare": "husky"`.
 
 ### `pre-commit`
 
-Runs:
+Runs (same as `yarn precommit`):
 
 1. `yarn lint`
 2. `yarn format:check`
@@ -139,11 +140,14 @@ Also note:
 - Each published package has `README.md` (basic usage), `REFERENCE.md` (full API), and `CHANGELOG.md` under `packages/*/`. On release, update changelog always; update README/REFERENCE when usage or API docs change (see [docs/versioning.md](./docs/versioning.md)).
 - Package SemVer rules: **[docs/versioning.md](./docs/versioning.md)**.
 - npm publish is manual via Actions only: **[docs/publishing.md](./docs/publishing.md)**.
+- Community standards: **[CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)**.
+- Security reports: **[SECURITY.md](./SECURITY.md)** (do not open public issues for vulnerabilities).
 
 ## Pull request checklist
 
 - [ ] `yarn build` succeeds
-- [ ] `yarn lint` and `yarn format:check` pass
+- [ ] `yarn lint`, `yarn typecheck`, and `yarn format:check` pass
 - [ ] Commit messages follow Conventional Commits
 - [ ] Package version / changelog updated if publishing (see [versioning](./docs/versioning.md) and [publishing](./docs/publishing.md))
 - [ ] Examples still run if you touched public APIs (`yarn dev:react` / `yarn dev:react-native`)
+- [ ] PR description uses the repository pull request template

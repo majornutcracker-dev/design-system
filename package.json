@@ -19,6 +19,7 @@
     "typecheck": "turbo run typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "precommit": "yarn lint && yarn format:check",
     "clean": "turbo run clean",
     "publish:package": "node ./scripts/publish-package.mjs",
     "prepare": "husky"
