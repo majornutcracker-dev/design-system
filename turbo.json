@@ -46,7 +46,9 @@
       "interactive": true,
       "passThroughEnv": ["PATH"]
     },
-    "lint": {},
+    "lint": {
+      "dependsOn": ["^build"]
+    },
     "typecheck": {
       "dependsOn": ["^build"]
     },
