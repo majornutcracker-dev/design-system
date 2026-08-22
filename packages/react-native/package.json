@@ -15,7 +15,11 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE",
+    "README.md",
+    "REFERENCE.md",
+    "CHANGELOG.md"
   ],
   "sideEffects": false,
   "scripts": {

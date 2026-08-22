@@ -86,3 +86,7 @@ packages/
   react/
   react-native/
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, Turbo, Prettier, git hooks, and a link to [docs/versioning.md](./docs/versioning.md).
