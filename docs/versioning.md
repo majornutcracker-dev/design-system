@@ -77,3 +77,7 @@ Runtime versions are pinned at the workspace root via `resolutions` (and apps/ex
 **Align the monorepo to `apps/example-react-native` (Expo).** That app is the most constrained and the least tolerant of mismatched versions (`react`, `react-native`, peer tooling). Prefer bumping critical deps when Expo / React Native require it, then bring `example-react` (Next) and the packages into the same versions. Do not let the web example or packages drift ahead of the Expo stack.
 
 Bump those only when upgrading that Expo / React Native line; that is separate from package SemVer above.
+
+## Publishing
+
+Bump versions in a PR, merge to `main`, then run the matching **Publish \*** workflow manually. See [publishing.md](./publishing.md).

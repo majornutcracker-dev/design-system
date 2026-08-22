@@ -90,3 +90,8 @@ packages/
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, Turbo, Prettier, git hooks, and a link to [docs/versioning.md](./docs/versioning.md).
+
+## Docs
+
+- [docs/versioning.md](./docs/versioning.md) — SemVer for `core` and adapters
+- [docs/publishing.md](./docs/publishing.md) — CI + manual npm publish workflows

@@ -47,6 +47,7 @@ packages/
   react-native/            # RN components
 docs/
   versioning.md            # package SemVer policy
+  publishing.md            # CI + manual publish workflows
 ```
 
 ## Scripts
@@ -137,11 +138,12 @@ Also note:
 - Align monorepo critical deps to **`apps/example-react-native` (Expo)** — least permissive stack.
 - Each published package has `README.md` (basic usage), `REFERENCE.md` (full API), and `CHANGELOG.md` under `packages/*/`. On release, update changelog always; update README/REFERENCE when usage or API docs change (see [docs/versioning.md](./docs/versioning.md)).
 - Package SemVer rules: **[docs/versioning.md](./docs/versioning.md)**.
+- npm publish is manual via Actions only: **[docs/publishing.md](./docs/publishing.md)**.
 
 ## Pull request checklist
 
 - [ ] `yarn build` succeeds
 - [ ] `yarn lint` and `yarn format:check` pass
 - [ ] Commit messages follow Conventional Commits
-- [ ] Package version / changelog updated if publishing (see [versioning](./docs/versioning.md))
+- [ ] Package version / changelog updated if publishing (see [versioning](./docs/versioning.md) and [publishing](./docs/publishing.md))
 - [ ] Examples still run if you touched public APIs (`yarn dev:react` / `yarn dev:react-native`)

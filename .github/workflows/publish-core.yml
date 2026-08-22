@@ -1,0 +1,25 @@
+name: Publish core
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Log publish actions without publishing to npm
+        type: boolean
+        default: false
+
+concurrency:
+  group: publish-core
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    uses: ./.github/workflows/publish-package.yml
+    with:
+      package_dir: packages/core
+      dry_run: ${{ inputs.dry_run }}
+    secrets:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

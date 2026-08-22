@@ -20,6 +20,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "clean": "turbo run clean",
+    "publish:package": "node ./scripts/publish-package.mjs",
     "prepare": "husky"
   },
   "devDependencies": {
