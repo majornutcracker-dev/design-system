@@ -24,3 +24,4 @@ export type {
   DeepPartial,
   CreateThemeOptions,
 } from "./theme/createTheme";
+export { VERSION } from "./version";

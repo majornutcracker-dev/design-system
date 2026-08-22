@@ -23,6 +23,7 @@ Packages follow [SemVer](https://semver.org/). Published packages:
    - **major** — breaking changes to tokens, theme shape, or exports
 2. Set **both** `react` and `react-native` to that exact version (`x.y.0`).
 3. Point their dependency on `@majornutcracker/design-system-core` to that version.
+4. Sync runtime version strings (see [Version constants](#version-constants)).
 
 Example:
 
@@ -40,8 +41,27 @@ No `core` API change:
 
 - Bump **only that package** with a **patch** (`x.y.Z`).
 - Leave `core` and the other adapter unchanged.
+- Sync that package’s `VERSION` string (and leave `CORE_VERSION` as-is unless `core` also changed).
 
 Example: `core` / `react-native` at `1.3.0`, fix in `react` only → `react` `1.3.0` → `1.3.1`.
+
+### Version constants
+
+Each package exports a string that must match its `package.json` `"version"` after every bump:
+
+| Package        | File                                   | Export         | Value                                             |
+| -------------- | -------------------------------------- | -------------- | ------------------------------------------------- |
+| `core`         | `packages/core/src/version.ts`         | `VERSION`      | same as `core`’s `package.json`                   |
+| `react`        | `packages/react/src/version.ts`        | `VERSION`      | same as `react`’s `package.json`                  |
+| `react`        | same file                              | `CORE_VERSION` | re-export of `core`’s `VERSION` (do not hardcode) |
+| `react-native` | `packages/react-native/src/version.ts` | `VERSION`      | same as `react-native`’s `package.json`           |
+| `react-native` | same file                              | `CORE_VERSION` | re-export of `core`’s `VERSION` (do not hardcode) |
+
+On a **`core`** release: update `core`’s `VERSION`, then set both adapters’ `VERSION` to the same `x.y.0`. `CORE_VERSION` in adapters follows automatically from the dependency once `core` is rebuilt.
+
+On an **adapter-only** patch: update only that adapter’s `VERSION` (and its `package.json`).
+
+Examples (`example-react`, `example-react-native`) import these exports to display package versions; after a bump, rebuild packages so `dist/` picks up the new strings.
 
 ### Summary
 
@@ -57,11 +77,13 @@ Example: `core` / `react-native` at `1.3.0`, fix in `react` only → `react` `1.
 
 When you bump a package, update its docs in the same change:
 
-| Artifact       | When                                                                                                                                                        |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CHANGELOG.md` | **Always** — move notes under the new version (Keep a Changelog).                                                                                           |
-| `README.md`    | **Always** if install, basic usage, peers, or links changed; keep it short (basic usage only).                                                              |
-| `REFERENCE.md` | **When the public API changes** — props, exports, tokens, types, or behavior documented there. Skip only for pure internals with no user-facing API change. |
+| Artifact         | When                                                                                                                                                        |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `package.json`   | **Always** — SemVer bump for the package(s) you release.                                                                                                    |
+| `src/version.ts` | **Always** — keep `VERSION` equal to that package’s `package.json` version (`CORE_VERSION` stays a re-export from `core`).                                  |
+| `CHANGELOG.md`   | **Always** — move notes under the new version (Keep a Changelog).                                                                                           |
+| `README.md`      | **Always** if install, basic usage, peers, or links changed; keep it short (basic usage only).                                                              |
+| `REFERENCE.md`   | **When the public API changes** — props, exports, tokens, types, or behavior documented there. Skip only for pure internals with no user-facing API change. |
 
 If `core` changes the theme/token contract, update `core`’s `REFERENCE.md` and check adapter references (`react`, `react-native`) for stale prop or theme docs. Adapter-only patches update that adapter’s changelog and, if needed, its README/REFERENCE.
 

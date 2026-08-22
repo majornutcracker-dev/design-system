@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Button, ThemeProvider } from "@majornutcracker/design-system-react";
+import {
+  Button,
+  ThemeProvider,
+  VERSION,
+  CORE_VERSION,
+} from "@majornutcracker/design-system-react";
 import type { ThemeMode } from "@majornutcracker/design-system-core";
 
 export default function HomePage() {
@@ -24,6 +29,15 @@ export default function HomePage() {
           </h1>
           <p style={{ margin: 0, color: "var(--ds-color-onSurfaceVariant)" }}>
             Example app for @majornutcracker/design-system-react
+          </p>
+          <p
+            style={{
+              margin: "0.5rem 0 0",
+              color: "var(--ds-color-onSurfaceVariant)",
+              fontSize: "0.875rem",
+            }}
+          >
+            react {VERSION} · core {CORE_VERSION}
           </p>
         </header>
 

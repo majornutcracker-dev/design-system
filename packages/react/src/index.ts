@@ -6,3 +6,4 @@ export type {
   ButtonVariant,
   ButtonSize,
 } from "./components/Button";
+export { VERSION, CORE_VERSION } from "./version";

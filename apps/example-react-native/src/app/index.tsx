@@ -2,7 +2,11 @@ import {
   createTheme,
   type ThemeMode,
 } from "@majornutcracker/design-system-core";
-import { Button } from "@majornutcracker/design-system-react-native";
+import {
+  Button,
+  VERSION,
+  CORE_VERSION,
+} from "@majornutcracker/design-system-react-native";
 import { useMemo, useState } from "react";
 import {
   ScrollView,
@@ -28,6 +32,11 @@ export default function HomeScreen() {
     fontSize: theme.typography.fontSize.md,
   };
 
+  const metaStyle: TextStyle = {
+    color: theme.color.onSurfaceVariant,
+    fontSize: theme.typography.fontSize.sm,
+  };
+
   const sectionTitleStyle: TextStyle = {
     color: theme.color.onBackground,
     fontSize: theme.typography.fontSize.lg,
@@ -48,6 +57,9 @@ export default function HomeScreen() {
           <Text style={titleStyle}>Design System React Native</Text>
           <Text style={subtitleStyle}>
             Example app for @majornutcracker/design-system-react-native
+          </Text>
+          <Text style={metaStyle}>
+            {`react-native ${VERSION} · core ${CORE_VERSION}`}
           </Text>
         </View>
 

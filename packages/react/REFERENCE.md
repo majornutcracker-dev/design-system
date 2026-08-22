@@ -12,6 +12,17 @@ Complete API for the React (web) adapter. For install and a minimal example, see
 
 Requires a [`ThemeProvider`](#themeprovider) ancestor for components that call `useTheme()` (e.g. `Button`).
 
+## Version
+
+```ts
+import { VERSION, CORE_VERSION } from "@majornutcracker/design-system-react";
+```
+
+| Export         | Description                                                       |
+| -------------- | ----------------------------------------------------------------- |
+| `VERSION`      | This package’s SemVer string (sync with `package.json`)           |
+| `CORE_VERSION` | Re-export of `VERSION` from `@majornutcracker/design-system-core` |
+
 ## `ThemeProvider`
 
 Injects a `Theme` via React context and applies CSS variables on a wrapping `div`.

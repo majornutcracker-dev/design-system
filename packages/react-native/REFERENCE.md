@@ -12,6 +12,20 @@ Complete API for the React Native adapter. For install and a minimal example, se
 
 There is no `ThemeProvider` in this package yet. Pass a `Theme` into components (or rely on `defaultTheme`).
 
+## Version
+
+```ts
+import {
+  VERSION,
+  CORE_VERSION,
+} from "@majornutcracker/design-system-react-native";
+```
+
+| Export         | Description                                                       |
+| -------------- | ----------------------------------------------------------------- |
+| `VERSION`      | This package’s SemVer string (sync with `package.json`)           |
+| `CORE_VERSION` | Re-export of `VERSION` from `@majornutcracker/design-system-core` |
+
 ## `Button`
 
 Renders a `Pressable` + `Text` label.

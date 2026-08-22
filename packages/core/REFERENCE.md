@@ -10,6 +10,14 @@ Complete API for tokens and theme helpers. For install and a minimal example, se
 | Side effects | `false`                              |
 | Framework    | None                                 |
 
+## Version
+
+```ts
+import { VERSION } from "@majornutcracker/design-system-core";
+```
+
+`VERSION` is a string matching this package’s SemVer (keep in sync with `package.json`).
+
 ## Tokens
 
 ### `color`
