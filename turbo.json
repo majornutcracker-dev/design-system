@@ -4,7 +4,6 @@
   "globalPassThroughEnv": [
     "ANDROID_HOME",
     "ANDROID_SDK_ROOT",
-    "GRADLE_USER_HOME",
     "HOME",
     "JAVA_HOME",
     "PATH"
@@ -33,7 +32,6 @@
       "passThroughEnv": [
         "ANDROID_HOME",
         "ANDROID_SDK_ROOT",
-        "GRADLE_USER_HOME",
         "HOME",
         "JAVA_HOME",
         "PATH"

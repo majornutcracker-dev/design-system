@@ -20,20 +20,21 @@ Agnostic design system for web and React Native. Monorepo powered by Yarn worksp
 
 ### Environment variables (Turbo pass-through)
 
-Turbo forwards these from your shell to all tasks (`globalPassThroughEnv`):
+Turbo forwards these from your shell to tasks (`globalPassThroughEnv`):
 
-| Variable           | Purpose                                                     |
-| ------------------ | ----------------------------------------------------------- |
-| `ANDROID_HOME`     | Android SDK (required for `dev:react-native:android`)       |
-| `ANDROID_SDK_ROOT` | Same as `ANDROID_HOME` (compatibility)                      |
-| `JAVA_HOME`        | JDK 17 for Gradle                                           |
-| `GRADLE_USER_HOME` | Gradle cache/daemon dir (optional; defaults to `~/.gradle`) |
-| `HOME`             | User home                                                   |
-| `PATH`             | Must include Java, Android SDK tools, and Node              |
+| Variable           | Purpose                                               |
+| ------------------ | ----------------------------------------------------- |
+| `ANDROID_HOME`     | Android SDK (required for `dev:react-native:android`) |
+| `ANDROID_SDK_ROOT` | Same as `ANDROID_HOME` (compatibility)                |
+| `JAVA_HOME`        | JDK 17 for Gradle                                     |
+| `HOME`             | User home                                             |
+| `PATH`             | Must include Java, Android SDK tools, and Node        |
 
-Android tasks (`android`) also pass through the same set explicitly. iOS tasks (`ios`) pass through `PATH` only — Xcode is resolved from your system install.
+Android tasks pass through the same set. iOS tasks pass through `PATH` only.
 
-Configure these in `.zshrc` (or your shell profile) before running native commands via Turbo.
+Configure SDK/JDK vars in `.zshrc` (or your shell profile) before running native commands via Turbo.
+
+**Gradle home:** `scripts/android.sh` may set `GRADLE_USER_HOME` to repo-local `gradle-home-local/` for an allowlisted OS username only (see [docs/android-gradle.md](./docs/android-gradle.md)). Optional; most contributors use default `~/.gradle`.
 
 ### Interactive tasks
 
@@ -95,5 +96,6 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, Turbo, Prettier, git hooks, 
 
 - [docs/versioning.md](./docs/versioning.md) — SemVer for `core` and adapters
 - [docs/publishing.md](./docs/publishing.md) — CI + manual npm publish workflows
+- [docs/android-gradle.md](./docs/android-gradle.md) — Android Gradle home / cache caveats
 - [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
 - [SECURITY.md](./SECURITY.md)
