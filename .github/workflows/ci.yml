@@ -12,21 +12,29 @@ concurrency:
 
 jobs:
   check:
-    name: Lint, format, typecheck, build
-    runs-on: ubuntu-latest
+    name: Packages + examples
+    runs-on: macos-latest
+    timeout-minutes: 90
     steps:
+      # ── Setup ──────────────────────────────────────────────────────────────
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: yarn
 
-      - name: Install
+      - name: Enable Yarn Classic
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+
+      - name: Install dependencies
         run: yarn install --frozen-lockfile
 
+      # ── Packages (design-system) ────────────────────────────────────────────
       - name: Build packages
         run: yarn build
 
@@ -38,3 +46,71 @@ jobs:
 
       - name: Typecheck
         run: yarn typecheck
+
+      # ── Examples (always last) ───────────────────────────────────────────────
+      # example-react (Next.js)
+      - name: "[example-react] Next.js build"
+        run: yarn workspace example-react build
+
+      # example-react-native — shared native project
+      - name: "[example-react-native] Expo prebuild"
+        working-directory: apps/example-react-native
+        run: yarn expo prebuild --non-interactive
+
+      # example-react-native — Android
+      - name: "[example-react-native] Setup Java"
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: "[example-react-native] Setup Android SDK"
+        uses: android-actions/setup-android@v3
+
+      - name: "[example-react-native] Setup Gradle cache"
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: "[example-react-native] Android assembleDebug"
+        working-directory: apps/example-react-native/android
+        env:
+          ORG_GRADLE_PROJECT_reactNativeArchitectures: arm64-v8a
+        run: ./gradlew assembleDebug -x lint -x test --build-cache
+
+      # example-react-native — iOS
+      - name: "[example-react-native] Cache CocoaPods"
+        uses: actions/cache@v4
+        with:
+          path: |
+            apps/example-react-native/ios/Pods
+            ~/Library/Caches/CocoaPods
+          key: ${{ runner.os }}-pods-${{ hashFiles('apps/example-react-native/ios/Podfile.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pods-
+
+      - name: "[example-react-native] pod install"
+        working-directory: apps/example-react-native/ios
+        run: pod install
+
+      - name: "[example-react-native] Cache Xcode DerivedData"
+        uses: actions/cache@v4
+        with:
+          path: apps/example-react-native/ios/build
+          key: ${{ runner.os }}-ios-dd-${{ hashFiles('apps/example-react-native/ios/Podfile.lock', 'apps/example-react-native/app.json', 'yarn.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-ios-dd-
+
+      - name: "[example-react-native] iOS simulator build"
+        working-directory: apps/example-react-native
+        run: |
+          xcodebuild \
+            -workspace ios/examplereactnative.xcworkspace \
+            -scheme examplereactnative \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath ios/build \
+            CODE_SIGNING_ALLOWED=NO \
+            ONLY_ACTIVE_ARCH=YES \
+            build

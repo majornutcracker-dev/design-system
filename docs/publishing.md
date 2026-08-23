@@ -4,7 +4,10 @@ Packages are published from **GitHub Actions** only, via **manual** workflows. N
 
 ## CI (automatic)
 
-Workflow **CI** runs on every push and pull request targeting `main`: format, lint, typecheck, build.
+Workflow **CI** runs on every push and pull request targeting `main` (**macOS**):
+
+1. Packages — format, lint, typecheck, `yarn build`
+2. Examples (always last) — Next.js `example-react` build, then Expo prebuild + Android `assembleDebug` + iOS simulator build (Gradle / CocoaPods / DerivedData caches)
 
 ## Publish (manual)
 
