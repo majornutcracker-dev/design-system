@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "description": "Framework-agnostic design tokens and theme helpers",
   "license": "MIT",
-  "author": "MajorNutcracker <joshiparsa@gmail.com> (JoshuaPariona)",
+  "author": "Majornutcracker <joshiparsa@gmail.com> (JoshuaPariona)",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",

@@ -65,10 +65,10 @@ jobs:
           java-version: "17"
 
       - name: "[example-react-native] Setup Android SDK"
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: "[example-react-native] Setup Gradle cache"
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
         with:
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
@@ -80,7 +80,7 @@ jobs:
 
       # example-react-native — iOS
       - name: "[example-react-native] Cache CocoaPods"
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             apps/example-react-native/ios/Pods
@@ -94,7 +94,7 @@ jobs:
         run: pod install
 
       - name: "[example-react-native] Cache Xcode DerivedData"
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: apps/example-react-native/ios/build
           key: ${{ runner.os }}-ios-dd-${{ hashFiles('apps/example-react-native/ios/Podfile.lock', 'apps/example-react-native/app.json', 'yarn.lock') }}

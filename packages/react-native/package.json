@@ -1,9 +1,9 @@
 {
   "name": "@majornutcracker/design-system-react-native",
   "version": "0.0.1",
-  "description": "React Native components for the MajorNutcracker design system",
+  "description": "React Native components for the Majornutcracker design system",
   "license": "MIT",
-  "author": "MajorNutcracker <joshiparsa@gmail.com> (JoshuaPariona)",
+  "author": "Majornutcracker <joshiparsa@gmail.com> (JoshuaPariona)",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",

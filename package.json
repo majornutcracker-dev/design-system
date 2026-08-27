@@ -32,7 +32,7 @@
     "turbo": "^2.5.0",
     "typescript": "~6.0.3"
   },
-  "author": "MajorNutcracker <joshiparsa@gmail.com> (JoshuaPariona)",
+  "author": "Majornutcracker <joshiparsa@gmail.com> (JoshuaPariona)",
   "license": "MIT",
   "repository": "https://github.com/majornutcracker/design-system",
   "engines": {
