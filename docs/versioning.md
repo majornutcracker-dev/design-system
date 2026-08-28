@@ -134,7 +134,7 @@ Each published package's `package.json` version, its `src/version.ts` `VERSION`,
 
 ## Publishing
 
-Bump versions in a PR, merge to `main`, then run the matching **Publish \*** workflow manually. See [publishing.md](./publishing.md).
+Bump versions in a PR on a `release/<package>/<version>` branch, merge to `main`, then run the matching **Publish \*** workflow manually from `main`. See [branching.md](./branching.md) and [publishing.md](./publishing.md).
 
 ## Fixing a bad release
 

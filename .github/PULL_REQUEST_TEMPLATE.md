@@ -21,6 +21,8 @@
 
 ## Checklist
 
+- [ ] Branch name follows [docs/branching.md](../docs/branching.md) (`<type>/<scope>/<short-description>`)
+- [ ] PR title is a Conventional Commit (it becomes the squash commit on `main`)
 - [ ] `yarn build` succeeds (if packages changed)
 - [ ] `yarn lint` and `yarn format:check` pass
 - [ ] `yarn typecheck` passes

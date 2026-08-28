@@ -47,6 +47,7 @@ packages/
   react/                   # web components
   react-native/            # RN components
 docs/
+  branching.md             # branch naming + release branches
   versioning.md            # package SemVer policy
   publishing.md            # CI + manual publish workflows
   android-gradle.md        # GRADLE_USER_HOME + symlink cache caveats
@@ -141,12 +142,15 @@ Also note:
 - Align monorepo critical deps to **`apps/example-react-native` (Expo)** — least permissive stack.
 - Each published package has `README.md` (basic usage), `REFERENCE.md` (full API), and `CHANGELOG.md` under `packages/*/`. On release, update changelog always; update README/REFERENCE when usage or API docs change (see [docs/versioning.md](./docs/versioning.md)).
 - Package SemVer rules: **[docs/versioning.md](./docs/versioning.md)**.
+- Branch naming, release branches, and `main` protection: **[docs/branching.md](./docs/branching.md)**.
 - npm publish is manual via Actions only: **[docs/publishing.md](./docs/publishing.md)**.
 - Community standards: **[CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)**.
 - Security reports: **[SECURITY.md](./SECURITY.md)** (do not open public issues for vulnerabilities).
 
 ## Pull request checklist
 
+- [ ] Branch name follows [docs/branching.md](./docs/branching.md) (`<type>/<scope>/<short-description>`)
+- [ ] PR title is a Conventional Commit (it becomes the squash commit on `main`)
 - [ ] `yarn build` succeeds
 - [ ] `yarn lint`, `yarn typecheck`, and `yarn format:check` pass
 - [ ] Commit messages follow Conventional Commits

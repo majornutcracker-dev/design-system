@@ -24,6 +24,12 @@ jobs:
     name: Publish ${{ inputs.package_dir }}
     runs-on: ubuntu-latest
     steps:
+      - name: Enforce publishing from main
+        if: github.ref != 'refs/heads/main' && !inputs.dry_run
+        run: |
+          echo "::error::Real publishes must run from main (got ${{ github.ref }}). Merge the release PR first, then re-run from main. Dry runs are allowed from any branch. See docs/branching.md."
+          exit 1
+
       - name: Checkout
         uses: actions/checkout@v5
 
