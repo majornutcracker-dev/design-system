@@ -8,6 +8,20 @@ Packages follow [SemVer](https://semver.org/). Published packages:
 | `@majornutcracker/design-system-react`        | React (web) components. Depends on `core`. **Patch-only** between `core` releases.  |
 | `@majornutcracker/design-system-react-native` | React Native components. Depends on `core`. **Patch-only** between `core` releases. |
 
+The repository root (`@majornutcracker/design-system`) is not versioned: it is `private`, carries no `version` field, and is the workspace manager rather than a package.
+
+## How the `core` dependency resolves
+
+`react` and `react-native` pin `core` to an **exact** version (`"@majornutcracker/design-system-core": "0.1.0"`) — never `*`, never a local path. That single value is both what the monorepo links against and what ships to npm.
+
+**Locally.** Yarn 1 workspaces link a dependency to the package on disk when the local workspace's version _satisfies_ the declared range. `packages/core` is `0.1.0` and the adapters ask for `0.1.0`, so Yarn symlinks `node_modules/@majornutcracker/design-system-core` to `packages/core` and never contacts the registry — there is no `yarn.lock` entry for these packages at all. This is why the pin works even while `core` is unpublished.
+
+**When published.** `npm publish` uploads `package.json` verbatim; Yarn 1 has no `workspace:*` protocol and rewrites nothing on the way out. The exact pin is what consumers install, so an adapter always resolves the `core` it was built and tested against.
+
+The private examples under `apps/` depend on `*` deliberately — they are never published, so any local version satisfies them. Published packages must keep the exact pin.
+
+> **The pin must move with `core`'s version.** If `core` goes to `0.2.0` and an adapter still asks for `0.1.0`, Yarn stops linking the workspace. Today that fails loudly (`404` — `core` is not on npm). Once `core` is published it fails **silently**: Yarn installs the released `0.1.0` under `node_modules/@majornutcracker/design-system-react/node_modules/`, and the adapter builds against a different `core` than the one in `packages/core`, with `CORE_VERSION` reporting the stale one. `scripts/publish-package.mjs` refuses to publish on this mismatch, but the place to fix it is the bump, not the publish.
+
 ## Bumping package versions
 
 ### Rules
@@ -15,6 +29,7 @@ Packages follow [SemVer](https://semver.org/). Published packages:
 - **`core`** only bumps **minor** or **major**. After a bump, its version always ends in `.0` (patch stays `0`). Never publish a `core` patch (`x.y.Z` with `Z > 0`).
 - **`react`** and **`react-native`** only bump **patch** when they change without a `core` release.
 - When **`core`** releases, both adapters are **reset** to the same version as `core` (`x.y.0`), even if an adapter was already ahead on patches (e.g. `1.3.1`).
+- Pre-`1.0` releases follow the same rules: the first published line is `0.1.0`, the next `core` release is `0.2.0`, and an adapter patch is `0.1.1`. Reaching `1.0.0` is a deliberate statement about API stability, not an automatic step.
 
 ### `core` changes
 
@@ -100,6 +115,29 @@ Runtime versions are pinned at the workspace root via `resolutions` (and apps/ex
 
 Bump those only when upgrading that Expo / React Native line; that is separate from package SemVer above.
 
+## Before publishing: verify the bump
+
+After editing versions, before opening the PR:
+
+```sh
+yarn build
+yarn workspaces info   # every mismatchedWorkspaceDependencies must be []
+grep -h '"version"' packages/*/package.json
+grep -rh 'VERSION = ' packages/*/src/version.ts
+```
+
+`yarn workspaces info` is the authoritative check on the pin: a package listed under `mismatchedWorkspaceDependencies` is one Yarn refused to link locally — exactly the drift described above. It must be empty for every workspace.
+
+Each published package's `package.json` version, its `src/version.ts` `VERSION`, and the adapters' pin on `core` must all agree with the release you intend.
+
+`scripts/publish-package.mjs` re-checks this at publish time and refuses to publish when the `VERSION` constant disagrees with `package.json`, when an adapter's pin disagrees with the local `core`, or when the `core` version an adapter requires is not on npm yet. That last one enforces the publish order: **`core` first**, then the adapters.
+
 ## Publishing
 
 Bump versions in a PR, merge to `main`, then run the matching **Publish \*** workflow manually. See [publishing.md](./publishing.md).
+
+## Fixing a bad release
+
+npm versions are immutable. Once `1.4.0` is published you cannot republish it — the workflow reports `Skip ... (already on npm)` and exits. The only remedy is to bump again and publish a new version: a patch for an adapter, the next minor for `core`.
+
+If a released version is actively broken, `npm deprecate` it with a message pointing at the replacement, then publish the fix. Avoid `npm unpublish`: it breaks any lockfile that already references the version.

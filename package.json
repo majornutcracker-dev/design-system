@@ -1,6 +1,5 @@
 {
   "name": "@majornutcracker/design-system",
-  "version": "0.0.1",
   "private": true,
   "description": "Agnostic design system for web and React Native",
   "packageManager": "yarn@1.22.22",

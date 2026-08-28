@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { execFileSync, execSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -35,6 +35,78 @@ if (isPrivate) {
 if (!existsSync(join(root, packageDir, "dist"))) {
   console.error(`Missing ${packageDir}/dist. Run yarn build first.`);
   process.exit(1);
+}
+
+// Consistency gate — see docs/versioning.md
+const local = workspaceVersions();
+const workspaceDeps = Object.entries(pkg.dependencies || {}).filter(([dep]) =>
+  local.has(dep),
+);
+const problems = [];
+
+const constant = versionConstant(packageDir);
+if (constant !== null && constant !== version) {
+  problems.push(
+    `${packageDir}/src/version.ts exports VERSION "${constant}" but package.json says "${version}".`,
+  );
+}
+
+for (const [dep, range] of workspaceDeps) {
+  if (range !== local.get(dep)) {
+    problems.push(
+      `${name} pins ${dep}@"${range}" but the workspace has ${local.get(dep)}. The pin must equal the local version.`,
+    );
+  }
+}
+
+if (problems.length > 0) {
+  console.error("Version mismatch, refusing to publish:");
+  for (const problem of problems) console.error(`  - ${problem}`);
+  process.exit(1);
+}
+
+for (const [dep, range] of workspaceDeps) {
+  if (npmVersionExists(dep, range)) continue;
+  const message = `${dep}@${range} is not on npm yet. Publish it before ${name} (see docs/publishing.md).`;
+  if (dryRun) {
+    console.warn(`[dry-run] ${message}`);
+  } else {
+    console.error(message);
+    process.exit(1);
+  }
+}
+
+function workspaceVersions() {
+  const packagesDir = join(root, "packages");
+  const versions = new Map();
+  for (const entry of readdirSync(packagesDir)) {
+    const manifest = join(packagesDir, entry, "package.json");
+    if (!existsSync(manifest)) continue;
+    const wp = JSON.parse(readFileSync(manifest, "utf8"));
+    versions.set(wp.name, wp.version);
+  }
+  return versions;
+}
+
+function versionConstant(dir) {
+  const file = join(root, dir, "src", "version.ts");
+  if (!existsSync(file)) return null;
+  const match = readFileSync(file, "utf8").match(
+    /export const VERSION = "([^"]+)"/,
+  );
+  return match ? match[1] : null;
+}
+
+function npmVersionExists(packageName, wanted) {
+  try {
+    const out = execSync(`npm view ${packageName}@${wanted} version`, {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return out.length > 0;
+  } catch {
+    return false;
+  }
 }
 
 function npmViewVersion(packageName) {

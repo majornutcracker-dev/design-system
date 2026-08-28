@@ -1,6 +1,6 @@
 {
   "name": "@majornutcracker/design-system-react",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "React components for the Majornutcracker design system",
   "license": "MIT",
   "author": "Majornutcracker <joshiparsa@gmail.com> (JoshuaPariona)",
@@ -32,7 +32,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@majornutcracker/design-system-core": "0.0.1"
+    "@majornutcracker/design-system-core": "0.1.0"
   },
   "peerDependencies": {
     "react": ">=18",
