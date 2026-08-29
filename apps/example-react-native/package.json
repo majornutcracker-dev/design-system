@@ -32,7 +32,9 @@
     "android": "bash ../../scripts/android.sh",
     "ios": "expo run:ios",
     "typecheck": "tsc --noEmit",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "prebuild": "expo prebuild",
+    "prebuild:clean": "expo prebuild -clean"
   },
   "private": true
 }
