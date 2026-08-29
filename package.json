@@ -1,7 +1,6 @@
 {
   "name": "@majornutcracker/design-system",
   "private": true,
-  "description": "Agnostic design system for web and React Native",
   "packageManager": "yarn@1.22.22",
   "workspaces": [
     "packages/*",
@@ -31,9 +30,6 @@
     "turbo": "^2.5.0",
     "typescript": "~6.0.3"
   },
-  "author": "Majornutcracker <joshiparsa@gmail.com> (JoshuaPariona)",
-  "license": "MIT",
-  "repository": "https://github.com/majornutcracker-dev/design-system",
   "engines": {
     "node": ">=20"
   },
