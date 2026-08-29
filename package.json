@@ -33,7 +33,7 @@
   },
   "author": "Majornutcracker <joshiparsa@gmail.com> (JoshuaPariona)",
   "license": "MIT",
-  "repository": "https://github.com/majornutcracker/design-system",
+  "repository": "https://github.com/majornutcracker-dev/design-system",
   "engines": {
     "node": ">=20"
   },
