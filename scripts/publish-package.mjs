@@ -51,6 +51,13 @@ if (constant !== null && constant !== version) {
   );
 }
 
+const outward = outwardDocLinks(packageDir, pkg.files || []);
+if (outward.length > 0) {
+  problems.push(
+    `${outward.join(", ")} link outside the package with "](../". Published docs ship without their siblings: use absolute https URLs for anything beyond this folder.`,
+  );
+}
+
 for (const [dep, range] of workspaceDeps) {
   if (range !== local.get(dep)) {
     problems.push(
@@ -60,7 +67,7 @@ for (const [dep, range] of workspaceDeps) {
 }
 
 if (problems.length > 0) {
-  console.error("Version mismatch, refusing to publish:");
+  console.error(`Refusing to publish ${name}@${version}:`);
   for (const problem of problems) console.error(`  - ${problem}`);
   process.exit(1);
 }
@@ -95,6 +102,20 @@ function versionConstant(dir) {
     /export const VERSION = "([^"]+)"/,
   );
   return match ? match[1] : null;
+}
+
+function outwardDocLinks(dir, shipped) {
+  const findings = [];
+  for (const doc of shipped.filter((f) => f.endsWith(".md"))) {
+    const file = join(root, dir, doc);
+    if (!existsSync(file)) continue;
+    readFileSync(file, "utf8")
+      .split("\n")
+      .forEach((line, index) => {
+        if (line.includes("](../")) findings.push(`${doc}:${index + 1}`);
+      });
+  }
+  return findings;
 }
 
 function npmVersionExists(packageName, wanted) {

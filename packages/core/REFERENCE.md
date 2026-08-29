@@ -150,4 +150,4 @@ Example keys: `--ds-mode`, `--ds-color-primary`, `--ds-spacing-md`, `--ds-typogr
 ## Related
 
 - [CHANGELOG.md](./CHANGELOG.md)
-- [Versioning](../../docs/versioning.md)
+- [Versioning](https://github.com/majornutcracker-dev/design-system/blob/main/docs/versioning.md)

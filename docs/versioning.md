@@ -100,6 +100,8 @@ When you bump a package, update its docs in the same change:
 | `README.md`      | **Always** if install, basic usage, peers, or links changed; keep it short (basic usage only).                                                              |
 | `REFERENCE.md`   | **When the public API changes** — props, exports, tokens, types, or behavior documented there. Skip only for pure internals with no user-facing API change. |
 
+Links inside those files must stay within the package (`./REFERENCE.md`, `./CHANGELOG.md`, `./LICENSE`) or use an absolute `https` URL. A published package ships alone, without its siblings or the repo's `docs/`, so a relative link that escapes the folder — `](../` — is broken for every reader on npm. `scripts/publish-package.mjs` refuses to publish when it finds one.
+
 If `core` changes the theme/token contract, update `core`’s `REFERENCE.md` and check adapter references (`react`, `react-native`) for stale prop or theme docs. Adapter-only patches update that adapter’s changelog and, if needed, its README/REFERENCE.
 
 ## Critical dependencies (monorepo)

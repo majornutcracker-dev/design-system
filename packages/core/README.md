@@ -38,7 +38,7 @@ yarn clean
 
 - [REFERENCE.md](./REFERENCE.md) — complete API
 - [CHANGELOG.md](./CHANGELOG.md)
-- [Versioning](../../docs/versioning.md)
+- [Versioning](https://github.com/majornutcracker-dev/design-system/blob/main/docs/versioning.md)
 
 ## License
 
