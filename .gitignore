@@ -11,4 +11,3 @@ coverage
 .idea
 .vscode/*
 !.vscode/extensions.json
-gradle-home-local/

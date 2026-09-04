@@ -31,8 +31,7 @@ For `yarn dev:react-native:android` / `:ios`, configure shell env (see [README](
 - `JAVA_HOME` (JDK 17)
 - `ANDROID_HOME` / `ANDROID_SDK_ROOT`
 - `PATH` including SDK tools
-
-Android scripts may set `GRADLE_USER_HOME` to `<repo>/gradle-home-local` for allowlisted OS usernames only (see [docs/android-gradle.md](./docs/android-gradle.md)). That folder is gitignored.
+- `GRADLE_USER_HOME` (optional)
 
 iOS needs Xcode on the system `PATH`.
 
@@ -50,7 +49,6 @@ docs/
   branching.md             # branch naming + release branches
   versioning.md            # package SemVer policy
   publishing.md            # CI + manual publish workflows
-  android-gradle.md        # GRADLE_USER_HOME + symlink cache caveats
 ```
 
 ## Scripts
