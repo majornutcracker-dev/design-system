@@ -1,0 +1,9 @@
+# Default owner for everything in this repository.
+* @majornutcracker @JoshuaPariona
+
+# Release, CI, and versioning surface.
+/.github/workflows/ @majornutcracker @JoshuaPariona
+/scripts/publish-package.mjs @majornutcracker @JoshuaPariona
+/docs/versioning.md @majornutcracker @JoshuaPariona
+/docs/publishing.md @majornutcracker @JoshuaPariona
+/docs/branching.md @majornutcracker @JoshuaPariona
