@@ -11,3 +11,7 @@ coverage
 .idea
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
+
+# Private notes, plans and handoffs (never committed)
+local/
