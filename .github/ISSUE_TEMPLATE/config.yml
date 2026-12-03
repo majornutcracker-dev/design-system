@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/majornutcracker-dev/design-system/blob/main/SECURITY.md
+    url: https://github.com/majornutcracker/design-system/blob/main/SECURITY.md
     about: Report security issues privately — do not file a public issue.

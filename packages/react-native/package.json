@@ -3,14 +3,14 @@
   "version": "0.1.0",
   "description": "React Native components for the Majornutcracker design system",
   "license": "MIT",
-  "author": "Majornutcracker <joshiparsa@gmail.com> (https://github.com/majornutcracker-dev)",
+  "author": "Majornutcracker <joshiparsa@gmail.com> (https://github.com/majornutcracker)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/majornutcracker-dev/design-system.git",
+    "url": "git+https://github.com/majornutcracker/design-system.git",
     "directory": "packages/react-native"
   },
-  "homepage": "https://github.com/majornutcracker-dev/design-system/tree/main/packages/react-native#readme",
-  "bugs": "https://github.com/majornutcracker-dev/design-system/issues",
+  "homepage": "https://github.com/majornutcracker/design-system/tree/main/packages/react-native#readme",
+  "bugs": "https://github.com/majornutcracker/design-system/issues",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",

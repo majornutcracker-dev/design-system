@@ -1,6 +1,6 @@
 # `@majornutcracker/design-system-react-native`
 
-React Native components built on [`@majornutcracker/design-system-core`](https://github.com/majornutcracker-dev/design-system/tree/main/packages/core).
+React Native components built on [`@majornutcracker/design-system-core`](https://github.com/majornutcracker/design-system/tree/main/packages/core).
 
 ## Install
 
@@ -39,7 +39,7 @@ yarn clean
 
 - [REFERENCE.md](./REFERENCE.md) — complete API
 - [CHANGELOG.md](./CHANGELOG.md)
-- [Versioning](https://github.com/majornutcracker-dev/design-system/blob/main/docs/versioning.md)
+- [Versioning](https://github.com/majornutcracker/design-system/blob/main/docs/versioning.md)
 
 ## License
 

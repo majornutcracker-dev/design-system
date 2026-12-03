@@ -90,6 +90,6 @@ Uses `theme.radius.md`.
 
 ## Related
 
-- Core theme API: [core/REFERENCE.md](https://github.com/majornutcracker-dev/design-system/blob/main/packages/core/REFERENCE.md)
+- Core theme API: [core/REFERENCE.md](https://github.com/majornutcracker/design-system/blob/main/packages/core/REFERENCE.md)
 - [CHANGELOG.md](./CHANGELOG.md)
-- [Versioning](https://github.com/majornutcracker-dev/design-system/blob/main/docs/versioning.md)
+- [Versioning](https://github.com/majornutcracker/design-system/blob/main/docs/versioning.md)
