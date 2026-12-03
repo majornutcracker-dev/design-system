@@ -9,7 +9,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon",
-      "bundleIdentifier": "com.joshiparsa.examplereactnative"
+      "bundleIdentifier": "com.majornutcracker.designsystem.example"
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +19,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.joshiparsa.examplereactnative"
+      "package": "com.majornutcracker.designsystem.example"
     },
     "web": {
       "output": "static",
