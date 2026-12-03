@@ -2,15 +2,39 @@
   "name": "@majornutcracker/design-system-react-native",
   "version": "0.1.0",
   "description": "React Native components for the Majornutcracker design system",
+  "keywords": [
+    "majornutcracker",
+    "design-system",
+    "design-tokens",
+    "tokens",
+    "theme",
+    "theming",
+    "ui",
+    "ui-kit",
+    "components",
+    "typescript",
+    "react-native",
+    "expo",
+    "ios",
+    "android",
+    "mobile",
+    "react-native-components",
+    "component-library",
+    "button",
+    "ui-components",
+    "dark-mode"
+  ],
   "license": "MIT",
-  "author": "Majornutcracker <joshiparsa@gmail.com> (https://github.com/majornutcracker)",
+  "author": "Majornutcracker <admin@majornutcracker.com> (https://github.com/majornutcracker)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/majornutcracker/design-system.git",
+    "url": "https://github.com/majornutcracker/design-system",
     "directory": "packages/react-native"
   },
   "homepage": "https://github.com/majornutcracker/design-system/tree/main/packages/react-native#readme",
-  "bugs": "https://github.com/majornutcracker/design-system/issues",
+  "bugs": {
+    "url": "https://github.com/majornutcracker/design-system/issues"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -50,7 +74,11 @@
     "tsup": "^8.4.0",
     "typescript": "~6.0.3"
   },
+  "engines": {
+    "node": ">=20"
+  },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   }
 }

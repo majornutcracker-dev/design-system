@@ -2,15 +2,41 @@
   "name": "@majornutcracker/design-system-core",
   "version": "0.1.0",
   "description": "Framework-agnostic design tokens and theme helpers",
+  "keywords": [
+    "majornutcracker",
+    "design-system",
+    "design-tokens",
+    "tokens",
+    "theme",
+    "theming",
+    "ui",
+    "ui-kit",
+    "components",
+    "typescript",
+    "core",
+    "framework-agnostic",
+    "color",
+    "colors",
+    "palette",
+    "typography",
+    "spacing",
+    "radius",
+    "light-mode",
+    "dark-mode",
+    "semantic-colors",
+    "css-variables"
+  ],
   "license": "MIT",
-  "author": "Majornutcracker <joshiparsa@gmail.com> (https://github.com/majornutcracker)",
+  "author": "Majornutcracker <admin@majornutcracker.com> (https://github.com/majornutcracker)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/majornutcracker/design-system.git",
+    "url": "https://github.com/majornutcracker/design-system",
     "directory": "packages/core"
   },
   "homepage": "https://github.com/majornutcracker/design-system/tree/main/packages/core#readme",
-  "bugs": "https://github.com/majornutcracker/design-system/issues",
+  "bugs": {
+    "url": "https://github.com/majornutcracker/design-system/issues"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -40,7 +66,11 @@
     "tsup": "^8.4.0",
     "typescript": "~6.0.3"
   },
+  "engines": {
+    "node": ">=20"
+  },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   }
 }
