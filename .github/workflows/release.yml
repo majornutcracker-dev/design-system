@@ -1,0 +1,80 @@
+name: Release
+
+# Manual, one package per run: core first, then the adapters (docs/publishing.md).
+# A single workflow file on purpose: every package's npm trusted publisher points
+# at `release.yml`, and renaming this file breaks publishing until each one is
+# recreated on npmjs.com.
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to publish
+        type: choice
+        options:
+          - core
+          - react
+          - react-native
+      dry_run:
+        description: Log publish actions without publishing to npm
+        type: boolean
+        default: false
+
+concurrency:
+  group: release-${{ inputs.package }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write # create the GitHub Release
+  id-token: write # npm trusted publishing (OIDC) and provenance
+
+jobs:
+  publish:
+    name: Publish ${{ inputs.package }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Enforce publishing from main
+        if: github.ref != 'refs/heads/main' && !inputs.dry_run
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          echo "::error::Real publishes must run from main (got $REF). Merge the release PR first, then re-run from main. Dry runs are allowed from any branch. See docs/branching.md."
+          exit 1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Enable Corepack (yarn from packageManager)
+        run: corepack enable
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - run: yarn lint
+      - run: yarn typecheck
+
+      - name: Build packages
+        run: yarn build
+
+      # Publishing authenticates through npm trusted publishing (OIDC, using the
+      # `id-token: write` permission above); there is no npm token. It needs
+      # npm >= 11.5.1, and Node 22 bundles npm 10.
+      - name: Upgrade npm for trusted publishing
+        run: |
+          npm install --global npm@11
+          npm --version
+
+      # Version-consistency gate, publish and GitHub Release live in the script.
+      - name: Publish
+        env:
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+          CREATE_GITHUB_RELEASE: ${{ inputs.dry_run && 'false' || 'true' }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: node ./scripts/publish-package.mjs "packages/${{ inputs.package }}"

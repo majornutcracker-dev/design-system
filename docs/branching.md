@@ -107,17 +107,17 @@ main   *-----------*-----------*-----------*  -> publish
    - all three `src/version.ts` to `"0.2.0"`
    - all three changelogs: move `[Unreleased]` entries under `## [0.2.0] - <date>`
 
-   This PR is the publish request — approving it is the human gate. Dry-run the publish workflows from this branch to confirm the version-consistency checks pass before merging.
+   This PR is the publish request — merging it is the human gate. Dry-run the **Release** workflow from this branch, once per package, to confirm the version-consistency checks pass before merging.
 
 5. **Merge into `main`** and let CI go green.
-6. **Publish from `main`** with the manual workflows, in order: **Publish core**, **Publish react**, **Publish react-native**.
+6. **Publish from `main`** with the manual **Release** workflow, one run per package, in order: `core`, `react`, `react-native`.
 
 ### Adapter-only patch
 
 When `core` did not change:
 
 ```
-main *-------*-------*  -> Publish react only
+main *-------*-------*  -> Release react only
       \     / \     /
        *---*   *---*
   fix/react/..  release/react/0.1.1
@@ -142,15 +142,20 @@ In the `core` example, `react-native` is republished at `0.2.0` without having c
 
 There is no separate hotfix branch type. `main` is always releasable, so a broken release is repaired with an ordinary `fix/<package>/...` branch, merged, and shipped as a patch release. Published npm versions are immutable — see [Fixing a bad release](./versioning.md#fixing-a-bad-release).
 
-## Recommended `main` protection
+## `main` protection
 
-Repo → Settings → Branches → branch protection rule for `main`:
+`main` is protected by a repository **ruleset** named **Main** (Settings → Rules → Rulesets), not by a classic branch protection rule. It has no bypass actors, so it applies to admins too:
 
-- Require a pull request before merging, with at least one approval
-- Require status checks to pass — the **CI** workflow
-- Require branches to be up to date before merging
+- Require a pull request before merging (no minimum number of approvals: the maintainer who merges is the review gate)
+- **Squash merge** only
+- Require the **Lint · test · typecheck** status check to pass, on a branch that is up to date with `main`
 - Block force pushes and deletions
-- Allow **squash merge** only, and enable automatic head-branch deletion
+
+The example builds (**Build web / Android / iOS (example)**) run on every PR too but are not required, so a slow macOS runner never blocks a merge; check them before merging anything that touches the packages or the apps.
+
+Settings → General → Pull Requests: **Automatically delete head branches** is on and auto-merge is off.
+
+The check name is referenced by the ruleset: renaming the `checks` job in `.github/workflows/ci.yml` requires updating the ruleset in the same change.
 
 ## Related
 
