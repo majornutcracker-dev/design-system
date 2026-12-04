@@ -2,28 +2,53 @@
 
 ## Supported versions
 
-Security fixes are applied to the latest published versions of:
+Only the latest published minor release of each package receives security fixes.
 
-| Package                                       | Supported             |
-| --------------------------------------------- | --------------------- |
-| `@majornutcracker/design-system-core`         | Latest release on npm |
-| `@majornutcracker/design-system-react`        | Latest release on npm |
-| `@majornutcracker/design-system-react-native` | Latest release on npm |
+| Package                                       | Version | Supported |
+| --------------------------------------------- | ------- | --------- |
+| `@majornutcracker/design-system-core`         | 0.1.x   | ✅        |
+| `@majornutcracker/design-system-react`        | 0.1.x   | ✅        |
+| `@majornutcracker/design-system-react-native` | 0.1.x   | ✅        |
 
-Older versions may not receive security updates.
+The packages have no runtime dependencies besides `@majornutcracker/design-system-core`
+(and the `react` / `react-native` peers you already install). Alerts on the
+repository's dev tooling and example apps do not reach your app.
+
+## Verifying a release
+
+Versions are published only by this repository's
+[`release.yml`](./.github/workflows/release.yml) workflow, through npm Trusted
+Publishing (OIDC). Each version carries a provenance attestation linking it to the
+commit and workflow run that built it. To check the packages in your project:
+
+```sh
+npm audit signatures
+```
+
+On npmjs.com, a genuine version shows **GitHub Actions** as its publisher and a
+provenance badge.
 
 ## Reporting a vulnerability
 
-Please **do not** open a public GitHub issue for security vulnerabilities.
+**Please do not open a public issue for security problems.**
 
-Email **joshiparsa@gmail.com** with:
+Report privately through either channel:
 
-- A description of the issue and its impact
-- Steps to reproduce, or a proof of concept if available
-- Affected package name(s) and version(s)
+1. **GitHub Security Advisories** (preferred) — use
+   [Report a vulnerability](https://github.com/majornutcracker/design-system/security/advisories/new)
+   on this repository. This keeps the report private until a fix is published.
+2. **Email** — <admin@majornutcracker.com> with `SECURITY` in the subject.
 
-We aim to acknowledge reports within **7 days** and to share a remediation plan or status update within **30 days** when possible.
+Please include the affected package and version, a description of the issue and its
+impact, and a minimal reproduction if you have one.
 
-## Prefer private disclosure
+You can expect an acknowledgement within **7 days** and a status update within
+**30 days**. Once a fix ships, you will be credited in the advisory and in the
+affected package's `CHANGELOG.md` unless you prefer to stay anonymous.
 
-If GitHub private vulnerability reporting is enabled for this repository, you may also use **Security → Advisories → Report a vulnerability**.
+## Scope notes
+
+The packages export design tokens, theme helpers and UI components. They make no
+network requests, store nothing and request no permissions. The most useful reports
+concern the published packages themselves (for example, unsafe handling of values
+passed through the theme into styles) or the release pipeline.

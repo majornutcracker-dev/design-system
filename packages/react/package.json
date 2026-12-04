@@ -2,15 +2,39 @@
   "name": "@majornutcracker/design-system-react",
   "version": "0.1.0",
   "description": "React components for the Majornutcracker design system",
+  "keywords": [
+    "majornutcracker",
+    "design-system",
+    "design-tokens",
+    "tokens",
+    "theme",
+    "theming",
+    "ui",
+    "ui-kit",
+    "components",
+    "typescript",
+    "react",
+    "react-dom",
+    "web",
+    "nextjs",
+    "react-components",
+    "component-library",
+    "button",
+    "css",
+    "ui-components",
+    "dark-mode"
+  ],
   "license": "MIT",
-  "author": "Majornutcracker <joshiparsa@gmail.com> (https://github.com/majornutcracker)",
+  "author": "Majornutcracker <admin@majornutcracker.com> (https://github.com/majornutcracker)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/majornutcracker/design-system.git",
+    "url": "https://github.com/majornutcracker/design-system",
     "directory": "packages/react"
   },
   "homepage": "https://github.com/majornutcracker/design-system/tree/main/packages/react#readme",
-  "bugs": "https://github.com/majornutcracker/design-system/issues",
+  "bugs": {
+    "url": "https://github.com/majornutcracker/design-system/issues"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -53,7 +77,11 @@
     "tsup": "^8.4.0",
     "typescript": "~6.0.3"
   },
+  "engines": {
+    "node": ">=20"
+  },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   }
 }

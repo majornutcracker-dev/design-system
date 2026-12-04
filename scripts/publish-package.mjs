@@ -177,10 +177,11 @@ if (remote) {
 const cwd = join(root, packageDir);
 if (dryRun) {
   console.log(
-    `[dry-run] would run: npm publish --access public (in ${packageDir})`,
+    `[dry-run] would run: npm publish --access public --provenance (in ${packageDir})`,
   );
 } else {
-  run("npm", ["publish", "--access", "public"], cwd);
+  // Authenticates through npm trusted publishing (OIDC) in release.yml: no token.
+  run("npm", ["publish", "--access", "public", "--provenance"], cwd);
 }
 
 if (createRelease) {

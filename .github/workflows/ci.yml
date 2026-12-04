@@ -10,18 +10,26 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Least privilege: CI only ever needs to read the checkout.
+permissions:
+  contents: read
+
+# Actions are pinned to a commit SHA with the version in a comment: a tag can be
+# moved to other code, a SHA cannot. Dependabot proposes the updates.
 jobs:
-  check:
-    name: Packages + examples
-    runs-on: macos-latest
-    timeout-minutes: 90
+  checks:
+    # The "Main" ruleset requires this exact name.
+    name: Lint · test · typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      # ── Setup ──────────────────────────────────────────────────────────────
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Setup Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: yarn
@@ -34,83 +42,203 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
-      # ── Packages (design-system) ────────────────────────────────────────────
+      # PR: the PR's commits. Push: the new commits; if `before` is not in the
+      # history (force push, new branch), only the last commit.
+      - name: Commit messages
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            yarn commitlint --from "$PR_BASE" --to "$PR_HEAD" --verbose
+          elif git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            yarn commitlint --from "$BEFORE" --to "$SHA" --verbose
+          else
+            yarn commitlint --last --verbose
+          fi
+
+      - run: yarn format:check
+      - run: yarn build
+      - run: yarn lint
+      - run: yarn typecheck
+      # No tests yet: add `yarn test` here when the packages get them.
+
+  build-web:
+    name: Build web (example)
+    needs: checks
+    # Dependabot PRs on the root toolchain (linters, typescript, turbo) never
+    # reach the example builds, so they stop at `checks`. Everything else gets
+    # the full treatment:
+    #
+    #   - a push to main, whoever merged it
+    #   - any human's PR, including one where a human took over a bot branch
+    #     (the actor becomes them on the next push)
+    #   - dependabot/github_actions/*, where the workflow itself is what changed
+    #     and the builds are the only thing that exercises it
+    #   - dependabot/npm_and_yarn/apps/*, since the example apps are what these
+    #     jobs compile
+    if: >-
+      github.event_name == 'push'
+      || github.actor != 'dependabot[bot]'
+      || !startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
+      || startsWith(github.head_ref, 'dependabot/npm_and_yarn/apps/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+
+      - name: Enable Yarn Classic
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
       - name: Build packages
         run: yarn build
 
-      - name: Format
-        run: yarn format:check
+      - name: Cache Next.js
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: apps/example-react/.next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: |
+            nextjs-${{ runner.os }}-
 
-      - name: Lint
-        run: yarn lint
-
-      - name: Typecheck
-        run: yarn typecheck
-
-      # ── Examples (always last) ───────────────────────────────────────────────
-      # example-react (Next.js)
-      - name: "[example-react] Next.js build"
+      - name: Next.js build
         run: yarn workspace example-react build
 
-      # example-react-native — shared native project
-      - name: "[example-react-native] Expo prebuild"
-        working-directory: apps/example-react-native
-        run: yarn expo prebuild --non-interactive
+  build-android:
+    name: Build Android (example)
+    needs: checks
+    # Same gate as `build-web`: see the comment there.
+    if: >-
+      github.event_name == 'push'
+      || github.actor != 'dependabot[bot]'
+      || !startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
+      || startsWith(github.head_ref, 'dependabot/npm_and_yarn/apps/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # example-react-native — Android
-      - name: "[example-react-native] Setup Java"
-        uses: actions/setup-java@v5
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+
+      - name: Enable Yarn Classic
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "17"
 
-      - name: "[example-react-native] Setup Android SDK"
-        uses: android-actions/setup-android@v4
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
 
-      - name: "[example-react-native] Setup Gradle cache"
-        uses: gradle/actions/setup-gradle@v5
+      - name: Build packages
+        run: yarn build
+
+      - name: Cache Gradle
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
 
-      - name: "[example-react-native] Android assembleDebug"
+      - name: Prebuild (android)
+        working-directory: apps/example-react-native
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Assemble debug APK
         working-directory: apps/example-react-native/android
         env:
           ORG_GRADLE_PROJECT_reactNativeArchitectures: arm64-v8a
-        run: ./gradlew assembleDebug -x lint -x test --build-cache
+        run: ./gradlew assembleDebug -x lint --no-daemon --build-cache
 
-      # example-react-native — iOS
-      - name: "[example-react-native] Cache CocoaPods"
-        uses: actions/cache@v5
+  build-ios:
+    name: Build iOS (example)
+    needs: checks
+    # Same gate as `build-web`: see the comment there.
+    if: >-
+      github.event_name == 'push'
+      || github.actor != 'dependabot[bot]'
+      || !startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
+      || startsWith(github.head_ref, 'dependabot/npm_and_yarn/apps/')
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+
+      - name: Enable Yarn Classic
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build packages
+        run: yarn build
+
+      - name: Cache CocoaPods
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             apps/example-react-native/ios/Pods
             ~/Library/Caches/CocoaPods
-          key: ${{ runner.os }}-pods-${{ hashFiles('apps/example-react-native/ios/Podfile.lock') }}
+            ~/.cocoapods
+          key: pods-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
           restore-keys: |
-            ${{ runner.os }}-pods-
+            pods-${{ runner.os }}-
 
-      - name: "[example-react-native] pod install"
+      - name: Prebuild (ios)
+        working-directory: apps/example-react-native
+        run: npx expo prebuild --platform ios --no-install
+
+      - name: Pod install
         working-directory: apps/example-react-native/ios
+        env:
+          LANG: en_US.UTF-8
         run: pod install
 
-      - name: "[example-react-native] Cache Xcode DerivedData"
-        uses: actions/cache@v5
-        with:
-          path: apps/example-react-native/ios/build
-          key: ${{ runner.os }}-ios-dd-${{ hashFiles('apps/example-react-native/ios/Podfile.lock', 'apps/example-react-native/app.json', 'yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-ios-dd-
-
-      - name: "[example-react-native] iOS simulator build"
-        working-directory: apps/example-react-native
+      - name: Build (iphonesimulator, no code signing)
+        working-directory: apps/example-react-native/ios
         run: |
-          xcodebuild \
-            -workspace ios/examplereactnative.xcworkspace \
-            -scheme examplereactnative \
+          WORKSPACE="$(ls -d *.xcworkspace | head -n1)"
+          SCHEME="$(basename "$WORKSPACE" .xcworkspace)"
+          echo "Building workspace=$WORKSPACE scheme=$SCHEME"
+          xcodebuild build \
+            -workspace "$WORKSPACE" \
+            -scheme "$SCHEME" \
             -configuration Debug \
             -sdk iphonesimulator \
-            -destination "generic/platform=iOS Simulator" \
-            -derivedDataPath ios/build \
-            CODE_SIGNING_ALLOWED=NO \
-            ONLY_ACTIVE_ARCH=YES \
-            build
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO
